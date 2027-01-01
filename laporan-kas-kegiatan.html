@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Laporan Kas Kegiatan - Digitalisasi keuangan kas RT05. </title>
+  <!-- Head, Font, CSS, Menu & Banner PWA otomatis dimuat dari layout.js -->
+  <script src="layout.js"></script>
+</head>
+<body class="has-iframe">
+
+  <!-- TOP MENU OTOMATIS -->
+  <div id="site-header"></div>
+
+  <!-- KONTEN IFRAME FULL PAGE -->
+  <main>
+    <div class="iframe-wrapper">
+      <!-- Animasi loading sebelum halaman iframe terbuka penuh -->
+      <!-- <div class="iframe-loader" id="iframe-loader">
+        <div class="loader-spinner"></div>
+        <span>Memuat halaman...</span>
+      </div> -->
+
+      <!-- Ganti URL pada atribut src di bawah ini -->
+      <iframe
+        id="main-iframe"
+        class="fullpage-iframe"
+        src="https://script.google.com/macros/s/AKfycbwVwRA1cFzB7A_YQqTnoVAVkUs-W84YvqTf_uEqWAEkbI1We9Vikj-tsjz2lDba83hv/exec"
+        title="KAS RT05"
+        loading="lazy"
+        allow="fullscreen; camera; microphone; geolocation; clipboard-write"
+        allowfullscreen>
+      </iframe>
+    </div>
+  </main>
+
+  <!-- Sembunyikan animasi loading saat iframe selesai dimuat -->
+  <script>
+    const iframe = document.getElementById("main-iframe");
+    const loader = document.getElementById("iframe-loader");
+
+    iframe.addEventListener("load", () => {
+      loader.classList.add("hidden");
+    });
+
+    // Pengaman: sembunyikan loader setelah 6 detik jika halaman lambat merespons
+    setTimeout(() => {
+      loader.classList.add("hidden");
+    }, 6000);
+  </script>
+
+  <!-- FOOTER OTOMATIS -->
+  <div id="site-footer"></div>
+
+</body>
+</html>
